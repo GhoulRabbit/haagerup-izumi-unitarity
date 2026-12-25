@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unitarizability of pseudo-unitary Haagerup-Izumi categories of odd order · Zirun Nie</title>
+<meta name="description" content="Every pseudo-unitary Haagerup-Izumi category for a finite abelian group of odd order is unitarizable. The rank-twelve modular datum of Liu and Ding admits no modular realization.">
+<meta name="citation_title" content="Unitarizability of pseudo-unitary Haagerup-Izumi categories of odd order">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/haagerup-izumi-unitarity/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/haagerup-izumi-unitarity/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
+
+pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}h1{overflow-wrap:anywhere}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Unitarizability of pseudo-unitary Haagerup-Izumi categories of odd order", "author": {"@type": "Person", "name": "Zirun Nie", "affiliation": {"@type": "Organization", "name": "Qiuzhen College, Tsinghua University"}}, "datePublished": "2026-12-25", "version": "1.0", "inLanguage": "en", "url": "https://ghoulrabbit.github.io/haagerup-izumi-unitarity/", "description": "Every pseudo-unitary Haagerup-Izumi category for a finite abelian group of odd order is unitarizable. The rank-twelve modular datum of Liu and Ding admits no modular realization.", "encoding": {"@type": "MediaObject", "contentUrl": "https://ghoulrabbit.github.io/haagerup-izumi-unitarity/paper.pdf", "encodingFormat": "application/pdf"}}</script>
+</head><body><main>
+<header><div class="series">Quantum algebra · Preprint 1.0</div>
+<h1>Unitarizability of pseudo-unitary Haagerup–Izumi categories of odd order</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>25 December 2026</p></header>
+<nav aria-label="Paper and verification">
+<a href="paper.pdf">Read the paper</a>
+<a href="paper.tex">Source</a>
+<a href="https://github.com/GhoulRabbit/haagerup-izumi-unitarity/tree/v1.0">Version 1.0</a>
+<a href="https://github.com/GhoulRabbit/haagerup-izumi-unitarity/blob/v1.0/check_horn.py">Exact check</a>
+</nav>
+<section><h2>Odd-order Haagerup–Izumi categories</h2>
+<p>Are the positive Galois conjugates of the cyclic Haagerup-Izumi family unitary for every odd order? <strong>Yes, up to tensor equivalence.</strong> Theorem 1.1 applies to every pseudo-unitary realization of the fusion rules over any finite abelian group of odd order. It imposes no extra conditions on the associator. This answers <a href="https://arxiv.org/pdf/2609.25185v1#page=11">Gannon, Schopieray and Yadav, Remark 3.8</a> and the unitarity question for <a href="https://arxiv.org/abs/2609.15986">Huang’s construction</a> in <a href="https://openrsi.foundation/openrsi-physics/#commons/p/PC-7762">Physics Commons PC-7762</a>.</p></section>
+<section><h2>The rank-twelve modular datum</h2>
+<p>Can the rank-twelve modular datum of Liu and Ding have a nonunitary realization? <strong>No.</strong> <a href="https://arxiv.org/pdf/2610.15792v1#page=8">Liu and Ding, Section 6</a> left this possibility open after excluding unitary realizations by a multiplicative Horn obstruction. Theorem 1.2 rules out every modular realization of their specified datum. Its fusion ring also occurs with other twists.</p></section>
+<section><h2>The formal codegree criterion</h2>
+<p>Theorem 1.3 treats positive spherical modular fusion categories with two exceptional formal codegrees Kb and K/b, where s is a positive odd integer, K = s(s + 4), and b = (s + 2 + √K)/2. All other codegrees must be odd integers at most s + 4. An arithmetic rigidity argument and a coefficientwise congruence extend <a href="https://hexagonmath.org/2612.01718v1">Sun’s dyadic rotations</a> to these irrational dimensions. A <a href="https://arxiv.org/pdf/2611.27972v2#page=39">compactness criterion of Galindo, Rowell and Ruan</a> gives unitarizability.</p></section>
+<section lang="zh"><h2>奇数阶融合范畴与秩十二模数据</h2>
+<p>奇数阶循环群上的 Haagerup–Izumi 范畴，正维数的伽罗瓦共轭是否都可酉化？定理 1.1 给出肯定答案，并涵盖任意奇数阶有限阿贝尔群上的伪酉实现。刘九和与丁徐祉晗研究的秩十二模数据是否有非酉实现？定理 1.2 证明这组指定扭转的模数据没有任何模范畴实现。</p></section>
+<section><h2>Exact finite check</h2>
+<p>The proof is in the paper. Run <code>python check_horn.py</code> with Python 3.10 or later and compare with <a href="checks.txt">the recorded output</a>. The program starts with the spectrum and full twist in Liu and Ding, equation (16). It generates 144 rank-one and 10,296 rank-two inequalities, testing all 1,302 determinant-compatible tuples in six branches with integer arithmetic. Its scope is the cited finite Horn calculation.</p></section>
+
+<h2>Citation</h2>
+<pre>@misc{Nie2026HaagerupIzumi,
+  author = {Zirun Nie},
+  title = {Unitarizability of pseudo-unitary {Haagerup--Izumi}
+           categories of odd order},
+  year = {2026},
+  note = {Preprint, version 1.0, 25 December 2026},
+  url = {https://github.com/GhoulRabbit/haagerup-izumi-unitarity/tree/v1.0}
+}</pre>
+<footer><a href="https://github.com/GhoulRabbit/haagerup-izumi-unitarity">Repository</a> · <a href="CITATION.cff">Citation file</a> · <a href="https://ghoulrabbit.github.io/">Preprints</a></footer>
+</main></body></html>

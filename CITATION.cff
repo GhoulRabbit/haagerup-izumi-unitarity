@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation."
+type: software
+title: "Unitarizability of pseudo-unitary Haagerup-Izumi categories of odd order"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-25"
+repository-code: "https://github.com/GhoulRabbit/haagerup-izumi-unitarity"
+url: "https://ghoulrabbit.github.io/haagerup-izumi-unitarity/"
+preferred-citation:
+  type: report
+  title: "Unitarizability of pseudo-unitary Haagerup-Izumi categories of odd order"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/haagerup-izumi-unitarity/tree/v1.0"

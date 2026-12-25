@@ -1,0 +1,444 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\mathop{\rm wt}}
+\DeclareMathOperator{\FPdim}{FPdim}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\End}{End}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\hypersetup{pdftitle={Unitarizability of pseudo-unitary Haagerup--Izumi categories of odd order},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Unitarizability of pseudo-unitary\\ Haagerup--Izumi categories of odd order\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 25 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove that every pseudo-unitary fusion category with the Haagerup--Izumi fusion rules of a finite abelian group of odd order is unitarizable. This settles the unitarity question for all positive Galois conjugates in the cyclic constructions. Liu and Ding excluded unitary realizations of a rank-twelve modular datum. We exclude all modular realizations of that datum. Both results follow from a criterion for modular categories with two irrational formal codegrees. We adapt Sun's dyadic rotation argument to this quadratic setting. We group the rational codegrees before taking traces, isolate the two remaining spectral weights by a norm estimate, and prove a congruence coefficient by coefficient so that the regular element may have irrational coefficients.
+
+\section{Unitarity and the fusion rules}
+
+All categories are over $\C$. A fusion category is \emph{pseudo-unitary} if its global dimension is its Frobenius--Perron dimension. It then has a canonical spherical structure with positive simple dimensions \cite[Proposition 8.23]{ENO}. It is \emph{unitarizable} if it is tensor equivalent to a unitary fusion category.
+
+Let $G$ be a finite abelian group of odd order $N$. The Haagerup--Izumi fusion rules have simple objects $\alpha_g,\alpha_g\rho$ for $g\in G$, with $\alpha_0=\one$ and
+\begin{equation}\label{eq:hi}
+ \alpha_g\alpha_h=\alpha_{g+h},\qquad
+ \rho\alpha_g=\alpha_{-g}\rho,\qquad
+ \rho^2=\one+\sum_{g\in G}\alpha_g\rho .
+\end{equation}
+We write products and sums for tensor products and direct sums. The positive dimension of $\rho$ is $d=(N+\sqrt{N^2+4})/2$. The other root is $-1/d$. Conjugation can exchange the roots, but does not transport positivity of a Hermitian form.
+
+\begin{theorem}\label{thm:hi}
+Every pseudo-unitary fusion category with fusion rules \eqref{eq:hi} is unitarizable. The conclusion holds for all associators compatible with these rules and pseudo-unitarity.
+\end{theorem}
+
+Huang \cite{Huang} and Gannon, Schopieray and Yadav \cite{GSY} give cyclic examples for every odd $N\geq3$. For their double-sine family, Gannon, Schopieray and Yadav \cite[Remark~3.8]{GSY} ask whether every positive Galois conjugate is unitarizable. They report exact checks through $N=31$. Mattioni \cite{Mat} gives certificates through $N=99$ for the positive conjugates of Huang's construction. Theorem~\ref{thm:hi} applies to every positive conjugate in both constructions. Indeed, in a positive conjugate the spherical dimensions of the simples are $1$ and $d$, so pseudo-unitarity is automatic. In particular the cyclic rules admit a unitary categorification for each odd $N\geq3$.
+
+The second application concerns a different question. Liu and Ding \cite[Theorem 1.1]{LD} proved that a proposed rank-twelve modular datum admits no unitary realization. Its dimensions are all positive. The gap between these two facts is precisely the distinction between a positive spherical structure and a unitary category.
+
+\begin{theorem}\label{thm:ld}
+The rank-twelve datum of Liu and Ding \cite[\S3, equations (3)--(7)]{LD}, with anisotropic quadratic form $(x_1,x_2)\mapsto \exp(2\pi i(x_1^2+x_2^2)/3)$ on $\mathbb F_3^2$, admits no realization by a modular fusion category.
+\end{theorem}
+
+This answers the question in \cite[\S6]{LD}. The obstruction concerns the specified twists. The same fusion ring occurs in the Drinfeld center of a Haagerup category \cite[\S1]{LD}.
+
+\subsection{A criterion in terms of formal codegrees}
+
+For a modular fusion category $\cM$ with positive spherical dimensions $d_a$, put $D=\sum_a d_a^2$. The formal codegrees of its fusion ring are $D/d_a^2$, with multiplicities. We use the following criterion at the given complex embedding.
+
+\begin{theorem}\label{thm:criterion}
+Let $s$ be a positive odd integer and put
+\[
+ K=s(s+4),\qquad b=\frac{s+2+\sqrt K}{2},\qquad b'=b^{-1}=\frac{s+2-\sqrt K}{2}.
+\]
+Suppose that a positive spherical modular fusion category has formal codegrees
+\begin{equation}\label{eq:code}
+ Kb,\quad Kb',\quad f_1,\ldots,f_h,
+ \qquad f_j\ \text{odd positive integers},\quad f_j\leq s+4 .
+\end{equation}
+Then it is unitarizable.
+\end{theorem}
+
+In Theorem~\ref{thm:hi} we apply the criterion to the Drinfeld center with $s=N^2$. In Theorem~\ref{thm:ld} we apply it directly with $s=9$. In that case the codegrees are
+\[
+ 117b,\quad 117b',\quad
+ \underbrace{9,\ldots,9}_{4},\quad \underbrace{13,\ldots,13}_{6},
+ \qquad b=(11+3\sqrt{13})/2.
+\]
+These numbers illustrate the difficulty in applying Sun's argument \cite{Sun}. A positive rotation pairing gives totally positive algebraic integers $\lambda_\chi$ with $\sum_\chi\lambda_\chi/f_\chi=1$. For rational codegrees, averaging over conjugates forces each $\lambda_\chi=1$. Here a large eigenvalue on the dimension character may cost very little because its weight is $1/(117b)$. The two irrational weights can exchange their sizes under conjugation.
+
+We absorb $b'$ and $b$ into the two exceptional eigenvalues. The lower bound of one for each resulting normalized trace leaves exactly $9/117=1/13$ to distribute. A change in any rational group costs at least $1/13$. Reduction at two shows that the exceptional pair already needs a strictly positive share. The same equality of bounds holds for every $s$ in Theorem~\ref{thm:criterion}. Once the rational groups are fixed, one rotation trace determines the remaining pair.
+
+We first prove this arithmetic assertion independently of the geometric origin of the pairing. We then explain the Hodge-theoretic input, extend the congruence to algebraic coefficients and apply the criterion to the two problems.
+
+\section{Rigidity of the rotation trace}\label{sec:arithmetic}
+
+Let $A$ be the integral fusion ring of $\cM$ and $I$ its simple basis. Let $\tau$ extract the coefficient of the unit, so $\tau(ac^*)=\delta_{a,c}$. All products in this section are ordinary fusion products. The commuting multiplication matrices satisfy $L_a^{\mathsf T}=L_{a^*}$. Their simultaneous diagonalization gives characters $\chi$, with $\chi(a^*)=\overline{\chi(a)}$. Write
+\begin{equation}\label{eq:idem}
+ f_\chi=\sum_{a\in I}|\chi(a)|^2,\qquad
+ e_\chi=\frac{1}{f_\chi}\sum_{a\in I}\chi(a^*)a,\qquad
+ \tau(x)=\sum_\chi\frac{\chi(x)}{f_\chi}.
+\end{equation}
+Indeed, by reciprocity $x e_\chi=\chi(x)e_\chi$ and $\chi(e_\chi)=1$. The $e_\chi$ are the primitive idempotents and $\tau(e_\chi)=1/f_\chi$. The same formulas apply to any commutative integral multiplication table with this unit pairing and transpose rule, even when its entries have signs.
+
+For the unnormalized modular matrix $S$, the Verlinde formula and orthogonality give
+\[
+ \chi_Y(a)=S_{aY}/d_Y,\qquad f_{\chi_Y}=D/d_Y^2
+\]
+(see \cite[Chapter 8]{EGNO}). In particular $\chi_{\one}(a)=d_a$. Under \eqref{eq:code}, $D=Kb$ since $d_a\geq1$ and $Kb$ is the largest codegree. There is a unique simple $B$ of dimension $b$, with codegree $Kb'$. Galois conjugation exchanging $b$ and $b'$ carries $\chi_{\one}$ to $\chi_B$ by uniqueness of that codegree. Thus $\chi_B(B)=b'$. We abbreviate the corresponding two indices to $0$ and $B$.
+
+\begin{proposition}\label{prop:rigid}
+Let $m=2^r$ with $r\geq 1$, and let $\zeta_m=\exp(2\pi i/m)$. Under \eqref{eq:code}, there is at most one $\Z$-linear functional $\nu:A\to\Z[\zeta_m]$ satisfying the following conditions.
+\begin{enumerate}
+\item $\nu(\one)=1$ and every field conjugate of the matrix $(\nu(ac^*))_{a,c\in I}$ is positive semidefinite.
+\item At a fixed prime over two, $\nu(a)\equiv\tau(a^m)$ for each $a\in I$.
+\end{enumerate}
+Any such functional satisfies $\nu=\tau$ for even $r$, and
+\[
+ \nu(x)=\tau(x)+\frac{\chi_{\one}(x)-\chi_B(x)}{\sqrt K}
+\]
+for odd $r$.
+\end{proposition}
+
+\begin{proof}
+Work in a finite Galois extension of $\Q$ containing the character values and $\zeta_m$. Extend the prime to this field, and use the same symbol $\nu$ for the linear extension. Put
+\[
+ w_\chi=\nu(e_\chi),\qquad
+ \lambda_\chi=f_\chi w_\chi,\qquad
+ z=\sum_a\nu(a)a^*.
+\]
+We have $\lambda_\chi=\chi(z)$. Since $\tau(zx)=\nu(x)$, multiplication by $z$ has matrix the transpose of the given Gram matrix. Its eigenvalues are algebraic integers and their conjugates are nonnegative.
+
+\smallskip
+\noindent\textit{Reduction at two.}
+Each $f_\chi$ is a unit at the chosen prime, since $K$ and the $f_j$ are odd and $b,b'$ are algebraic integers with $bb'=1$. Thus all coefficients of $e_\chi$ are integral there. For $x=\sum_a x_a a$ with coefficients integral at this prime,
+\[
+ \nu(x)^m\equiv \sum_a x_a^m\nu(a)^m
+ \equiv\sum_a x_a^m\tau(a^m)=\tau\Big(\sum_a x_a^m a^m\Big)
+ \equiv \tau(x^m).
+\]
+The middle congruence holds because each $\nu(a)$ reduces to the prime field. Consequently
+\begin{equation}\label{eq:residue}
+ w_\chi^m\equiv 1/f_\chi .
+\end{equation}
+All eigenvalues are nonzero, hence totally positive. The two numbers
+\[
+ u=K w_0=b'\lambda_0,\qquad v=K w_B=b\lambda_B
+\]
+are also totally positive algebraic integers. By \eqref{eq:residue}, $u^m\equiv b'$ and $v^m\equiv b$, using $K\equiv1$. The reductions of $b,b'$ are the two roots of $X^2+X+1$. In particular neither $u$ nor $v$ equals one.
+
+\smallskip
+\noindent\textit{The integer codegrees.}
+For an algebraic number $\eta$ in a number field $F$, let $M(\eta)=\Tr_{F/\Q}(\eta)/[F:\Q]$. This average is independent of $F$. By the arithmetic--geometric mean inequality, a totally positive algebraic integer satisfies $M(\eta)\geq1$, with equality precisely for $\eta=1$.
+
+For each integer codegree $f$ let $J_f$ be its set of characters. The sum
+\[
+ L_f=\sum_{\chi\in J_f}\lambda_\chi
+\]
+is an algebraic integer in $\Q(\zeta_m)$. Indeed every automorphism fixing this field fixes $z$ and permutes the characters of codegree $f$. The normalized trace of every integer of $\Q(\zeta_{2^r})$ is integral. To see this, use $\Z[\zeta_{2^r}]$ as the ring of integers and average a power of $\zeta_{2^r}$ over the odd exponents. The result is $0$, $1$ or $-1$. Hence $M(L_f)-|J_f|$ is a nonnegative integer, positive if any $\lambda_\chi$ in the group differs from one.
+
+Since $\sum_\chi w_\chi=1$, subtracting $\sum_\chi 1/f_\chi=1$ after taking traces gives
+\begin{equation}\label{eq:budget}
+ \sum_f\frac{M(L_f)-|J_f|}{f}
+   +\frac{M(u)+M(v)-2}{K}
+ =\frac{b+b'-2}{K}=\frac{1}{s+4}.
+\end{equation}
+The second term is strictly positive. Any nonzero summand in the first term would be at least $1/(s+4)$. It follows that $\lambda_\chi=1$ for every integer codegree.
+
+\smallskip
+\noindent\textit{The quadratic pair.}
+We now have $u+v=b+b'$. Since $B\ne\one$, subtracting $\tau(B)=0$ and using $b-b'=\sqrt K$ yields
+\begin{equation}\label{eq:selector}
+ t:=\nu(B)=\frac{u-b'}{\sqrt K},\qquad
+ t(t-1)=\frac{(u-b')(u-b)}{K}=\frac{1-uv}{K}.
+\end{equation}
+In every embedding $0<uv\leq(s+2)^2/4$. Thus all conjugates of the algebraic integer $t(t-1)$ lie in $[-1/4,1/K)$, an interval strictly inside $(-1,1)$. Its norm forces it to be zero. For $t=0$ we get $(u,v)=(b',b)$, and for $t=1$ we get $(b,b')$. On the two nontrivial cube roots in the residue field, raising to $2^r$ interchanges them exactly when $r$ is odd. The congruence $u^m\equiv b'$ therefore selects $t=0$ for even $r$ and $t=1$ for odd $r$. Finally $\nu(x)=\sum_\chi w_\chi\chi(x)$ gives the asserted formulas.
+\end{proof}
+
+\section{Dyadic rotations and signed fusion}\label{sec:rotation}
+
+We specify the geometric input to Proposition~\ref{prop:rigid}. The Hodge structures are those of Godfard \cite{GodH,GodS}, with the normalization and integrality theorem of Sun \cite[\S\S2--3]{Sun}. We use the two sewing computations of \cite[Lemma 5.1]{Sun}. We include their application to fixed strings of labels, since the multiplicities in the regular element of $\cM$ will be algebraic integers.
+
+\subsection{The two multiplication tables}
+
+Write $V(c;a_1,\ldots,a_n)=\Hom(c,a_1\cdots a_n)$ for a genus-zero block, with the configuration of the marks understood. The polarizable complex variations of Hodge structure on these blocks are compatible with permutations and sewing. Use weight zero and write $j$ for type $(j,-j)$. We use the same letter for a simple object and its label. The two-point lines have degree zero. Under the normalization of \cite[Lemma 2.1]{Sun} the perfect pairing of a block with its reflected, reversed dual block pairs equal degrees. In particular moving a label across the output by duality does not shift degrees. Theorem 3.3 of \cite{Sun} gives integral three-point degrees for a positive spherical braided fusion category. This use of positivity concerns the dimensions of simples. It does not require the given category to have a unitary structure.
+
+Put $U^c_{ab}=V(c;a,b)$ and define, for $\eps=+1,-1$,
+\[
+ m_{ab}^c(\eps)=\sum_j\eps^j\dim(U^c_{ab})^j,\qquad
+ a\star_\eps b=\sum_c m_{ab}^c(\eps)c.
+\]
+Sewing and constancy of the Hodge numbers make these products associative. The sum of the degrees at the vertices of a tree gives the degree of the corresponding tensor summand. In particular all degrees are integral. Permutation, duality and the reflected pairing give commutativity, the unit pairing $\tau(a\star_\eps b)=\delta_{a,b^*}$ and the transpose rule $(L_a^\eps)^{\mathsf T}=L_{a^*}^\eps$. Thus \eqref{eq:idem} holds for both tables. Moreover
+\begin{equation}\label{eq:bounds}
+ L_a^+\equiv L_a^-\pmod 2,\qquad |L_a^-|\leq L_a^+
+ \quad\text{entrywise}.
+\end{equation}
+We suppress $\star_+$ for ordinary multiplication. The signed table is used to compute dimensions with signs at the identity rotation. At a free orbit of even length, the relevant tensor multiplicities will instead be the ordinary ones.
+
+We recall the last step of the parity criterion \cite[Lemmas 2.2, 3.1 and 3.4]{Sun}. Suppose $|m_{ab}^c(-1)|=m_{ab}^c(1)$ for every triple. Every nonzero three-point space then has a single parity. In the tree for $V(\one;a,b,b^*,a^*)$ pairing the first two and last two labels, reflected spaces have the same parity. All degrees on the four-point block are therefore even. The same is true throughout the variation. By transversality the grading is parallel, since a change of degree in its connection would have size one. In the tree first pairing $b,b^*$ the coevaluation of $ab$ has degree zero. Under recoupling it becomes the identity of $ab$. On each nonzero degree-$j$ summand of $U^c_{ab}$ the identity pairs that summand with its reflected partner, with total degree $2j$. Thus $j=0$. Sewing puts every block in degree zero, and the polarization gives an invariant definite form on each pure braid representation.
+
+\subsection{A positive pairing from two circles}
+
+For $m=2^r$, $r\geq1$, put $m$ equal labels $a$ at the $m$th roots of unity. Use radial frames, a unit at zero and output $c$ at infinity. Let $T_{m,c}(a)$ rotate the free marks and their frames by $2\pi/m$ with the pole frames stationary. The balancing equation gives $T_{m,c}(a)^m=\theta_c\,\mathrm{id}$, since the turning of the individual frames cancels their twist factors in the full braid. Here $\theta_c$ is the twist of $c$. The rotation preserves the Hodge grading at this configuration. For odd $q$ set
+\[
+ b_{c,a}^{\eps}=\Tr_\eps(T_{m,c}(a)^q),\qquad
+ \nu^\eps(a)=b_{\one,a}^\eps,\qquad
+ \Tr_\eps(T)=\sum_j\eps^j\Tr(T|_{V^j}).
+\]
+We extend $\nu^\eps$ by linearity in the simple basis. Both functionals take values in $\Z[\zeta_m]$ and send $\one$ to one.
+
+\begin{lemma}\label{lem:orbits}
+Let $W=(a_1,\ldots,a_l)$ be a string of simple labels, and write $W^m$ for its $m$ repetitions. On the vacuum block of $W^m$ take the rotation by $lq$ steps with the preceding framing convention. Its $\eps$-trace is
+\begin{equation}\label{eq:string}
+ \nu^\eps(a_1\cdots a_l).
+\end{equation}
+For two labels we have
+\begin{equation}\label{eq:gram}
+ \nu^\eps(ab^*)=\sum_c b^\eps_{c,a}\,\overline{b^\eps_{c,b}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+These are the free-orbit sewing identities of Sun \cite[Lemma 5.1]{Sun}, with the label of each orbit fixed in the first identity. We describe the degeneration explicitly. The $l$ orbits have representatives $z_i\in\C^\times$ with distinct $z_i^m$. This configuration space is connected. The rotation acts by a finite-order symmetry of the vacuum block preserving the grading, so the multiplicity of each root of unity in each degree is constant along it. The sewing limit computes the same traces by the extension of the variations at the boundary, after the finite base change eliminating the local monodromy \cite[\S5]{Sun}.
+
+Bring the $z_i$ together near $1$ in the prescribed order. At the $j$th cluster the coordinate $(\zeta_m^{-j}z-1)/u$ at scale $u$ is carried unchanged to the corresponding coordinate at the next cluster under one step of the $m$-fold symmetry. There is no internal rotation on the bubbles. Only an intermediate label $c$ constant around the orbit contributes. On the $m$ identical tail factors the cyclic permutation, a single cycle since $q$ is odd, contributes
+\[
+ \sum_j\eps^{mj}\dim V(c;a_1,\ldots,a_l)^j
+   =\dim V(c;a_1,\ldots,a_l).
+\]
+For $l=1$ the identity is the definition of the rotation trace. For $l>1$, only constant strings of homogeneous basis vectors contribute to the trace of the tail permutation. These are ordinary vector spaces with no sign in the permutation. The remaining central component contributes $\nu^\eps(c)$. This proves \eqref{eq:string}.
+
+For the two orbits $a,b^*$, separate the radii instead. The two node coordinates $u/z,z$ have stationary product $u$. Inverting the outer coordinate reverses the angular motion. In channel $c$ the two operators are $T_{m,c}(a)^q$ and $T_{m,c^*}(b^*)^{-q}$, with the node frame turns cancelling. The latter is the inverse transpose of $T_{m,c}(b)^q$ under the reflected pairing, which matches equal degrees. Its weighted trace is the complex conjugate because the eigenvalues have finite order. Summing over channels and using the collision calculation gives \eqref{eq:gram}.
+\end{proof}
+
+The two identities use even orbit length, integral Hodge degrees and the geometric sewing axioms. Although Section 5 of \cite{Sun} treats integral categories of odd reduced dimension, neither computation uses that arithmetic hypothesis. We replace the arithmetic argument of \cite[Proposition 5.2]{Sun} by Proposition~\ref{prop:rigid}.
+
+\begin{corollary}\label{cor:agree}
+Under \eqref{eq:code}, $\nu^+=\nu^-$ for every dyadic $m\geq2$ and odd $q$.
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:gram} is positive semidefinite for both signs. Each automorphism of $\Q(\zeta_m)$ replaces $q$ in the vacuum trace by another odd exponent, to which the same identity applies. At a prime over two all $m$th roots and both signs reduce to one, so $\nu^\eps(a)\equiv\dim V(\one;a,\ldots,a)=\tau(a^m)$. Proposition~\ref{prop:rigid} applies to both signs.
+\end{proof}
+
+\section{A congruence with algebraic coefficients}\label{sec:limit}
+
+For $a\in I$ let $X_a$ be a commuting indeterminate and put $x=\sum_a X_a a$. Denote the $n$th power in the signed table by $x^{\star_- n}$. When $n=2^k$, agreement of the rotation traces has the following consequence.
+
+\begin{proposition}\label{prop:poly}
+Under \eqref{eq:code}, for every $k\geq1$ and $n=2^k$,
+\[
+ \tau(x^n)-\tau(x^{\star_- n})\ \in\ 2n\,\Z[X_a:a\in I].
+\]
+\end{proposition}
+\begin{proof}
+Fix a monomial of total degree $n$. Its coefficient is twice the sum of the odd-degree dimensions of the vacuum blocks of all words with the specified multiplicities. This follows by expanding the two products and sewing along a tree. Separate the words into cyclic orbits.
+
+Take a word of least period $l$, so it is $W^m$ with $|W|=l$ and $m=n/l$. Its orbit contains $l$ words. Rotation by $l$ steps induces a grading-preserving operator of order dividing $m$ on its vacuum block. Each nonidentity element of the abstract cyclic group of order $m$ acts there by a rotation through $q/m'$ of a turn for some $m'\geq2$ dividing $m$ and odd $q$. The word is then the $m'$-fold repetition of the longer string $W^{m/m'}$. By \eqref{eq:string} and Corollary~\ref{cor:agree}, its ordinary and signed traces are equal. The trace on the odd-degree part is therefore zero at every nonidentity element.
+
+Averaging over this cyclic group shows that the odd-degree dimension is divisible by $m$. This also holds when $m=1$. All $l$ words in the orbit give the same dimension by rotation. Their contribution to the coefficient is thus divisible by $2lm=2n$.
+\end{proof}
+
+For integral multiplicities the corresponding numerical congruence is the argument of \cite[Proposition 6.1]{Sun}. Divisibility at all integral values of a polynomial need not give divisibility of its coefficients. The orbit calculation allows us to substitute the actual dimensions $d_a$, including irrational ones.
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+Specialize $X_a=d_a$ and write $\mathbf d=(d_a)_{a\in I}$. In the ordinary ring, multiplication by $x$ is $\mathbf d\mathbf d^{\mathsf T}$ by reciprocity. Its square is $D$ times itself. Thus $\tau(x^n)=D^{n-1}$.
+
+Work in a number field containing all dimensions and both character tables, completed at a prime over two. The dimensions are algebraic integers, and $D=Kb$ is a unit in the local ring $\mathcal O$. Let $H=D^{-1}L_x^-$ be normalized signed multiplication. From \eqref{eq:bounds} and Proposition~\ref{prop:poly},
+\begin{equation}\label{eq:limit}
+ H\equiv D^{-1}\mathbf d\mathbf d^{\mathsf T}\pmod {2\mathcal O},
+ \qquad
+ (H^{2^k})_{\one,\one}\equiv D^{-1}\pmod{2^{k+1}\mathcal O}.
+\end{equation}
+Normalization before taking powers matters here. The residue of $D$ itself has order three.
+
+The first matrix on the right is a rank-one projection, also after reduction. The characteristic polynomial of $H$ reduces to $T^{|I|-1}(T-1)$. Exactly one eigenvalue reduces to one and all others reduce to zero. If $u$ reduces to one, its $2^k$th powers tend to one, since
+\[
+ v(u^2-1)\geq v(u-1)+\min\{v(2),v(u-1)\}
+\]
+for the additive valuation $v$. The character decomposition \eqref{eq:idem} of the signed ring was defined before completion. Thus $H^{2^k}$ tends to multiplication by a single signed primitive idempotent $e_\psi^-$. The second congruence in \eqref{eq:limit} gives $\tau(e_\psi^-)=1/D$. This identity of algebraic numbers holds back in the original complex embedding by injectivity of the completion map.
+
+Consequently $\sum_a|\psi(a)|^2=D=\sum_a d_a^2$. On the other hand, \eqref{eq:bounds} gives $|\psi(a)|\leq d_a$ by spectral radius comparison. Hence equality holds for each $a$. For each pair $a,h$ of simple labels,
+\[
+ d_a d_h=|\psi(a)\psi(h)|
+ \leq\sum_c |m^c_{a h}(-1)|d_c
+ \leq\sum_c m^c_{a h}(1)d_c=d_a d_h.
+\]
+All $d_c$ are positive. Equality therefore holds in every channel, and the parity criterion of Section~\ref{sec:rotation} gives unitarizable pure braid representations on all the blocks.
+
+Take $X=\bigoplus_{a\in I}a$. For each $n$ the pure braid action on $\Hom(\one,X^n)$ preserves its direct sum decomposition by the ordered labels. Choose the invariant definite forms on these finitely many summands and take their orthogonal sum. The resulting image is relatively compact. Since $X$ generates $\cM$, Corollary 8.10 of Galindo, Rowell and Ruan \cite{GRR} gives unitarizability of $\cM$.
+\end{proof}
+
+\section{The center of an odd-order Haagerup--Izumi category}\label{sec:hi}
+
+The familiar center table has dimensions $1,d^2,1+d^2,Nd$, with the last two entries repeated \cite[\S5.1]{GSY}. We give a direct proof of the codegree bounds needed here from \eqref{eq:hi}. This avoids hypotheses on the pointed associator, the existence of a specified algebra object, or the parametrization of the center.
+
+Let $\cC$ satisfy the hypotheses of Theorem~\ref{thm:hi}. Write
+\[
+ s=N^2,\quad b=d^2=1+Nd,\quad K=N^2(N^2+4).
+\]
+Then $b+b^{-1}=s+2$ and $(1+b)^2=(s+4)b$. With its induced positive spherical structure, the Drinfeld center $\cM=Z(\cC)$ is modular and has dimension
+\[
+ D=\bigl(N(1+d^2)\bigr)^2=Kb .
+\]
+We use the standard center and dimension formulas \cite[Chapters 7--9]{EGNO}. Write $F:\cM\to\cC$ for the forgetful functor.
+
+\begin{lemma}\label{lem:support}
+For a simple $Y\in\cM$, write
+\[
+ F(Y)=\sum_{g\in G}x_g\alpha_g+y\sum_{g\in G}\alpha_g\rho,\qquad
+ r=\sum_g x_g .
+\]
+This expression always exists with nonnegative integer coefficients. If $r>0$, exactly one of the following alternatives holds.
+\begin{enumerate}
+\item The invertible summands are supported at zero and $r^2\leq 2N$.
+\item They are supported on a pair $\{g,-g\}$ with $g\ne0$, and $r=2x$ with $x^2\leq N$.
+\end{enumerate}
+If $y=0$ then $Y=\one$.
+\end{lemma}
+\begin{proof}
+Commuting $F(Y)$ with $\alpha_h$ makes the noninvertible multiplicities invariant under translation by $2h$. Since $N$ is odd they are constant. Commuting with $\rho$ then gives $x_g=x_{-g}$. Let $I$ be the right adjoint of $F$. The formula $FI(X)=\bigoplus_L LXL^*$ over simple $L$ \cite[Proposition 5.4]{ENO} gives
+\begin{equation}\label{eq:ind}
+ \sum_{Y\in\Irr(\cM)} x_g(Y)x_h(Y)
+ = [FI(\alpha_g):\alpha_h]
+ = N(\delta_{g,h}+\delta_{-g,h}).
+\end{equation}
+Indeed each $L=\alpha_j$ contributes $\alpha_g$, and each $L=\alpha_j\rho$ contributes precisely $\alpha_{-g}$ in its invertible part. Nonnegativity and the diagonal entries of \eqref{eq:ind} give the two alternatives.
+
+Suppose now $y=0$. The half-braiding $F(Y)\rho\to\rho F(Y)$ takes the summands indexed by $g$ to those indexed by $-g$, by \eqref{eq:hi}. Passing through two copies of $\rho$ takes the index back to $g$. On the other hand, the inclusion $\rho\hookrightarrow\rho^2$ gives a naturality square for these two half-braidings. Its vertical inclusions preserve the index, so every occupied index satisfies $g=-g$. Thus $F(Y)$ is a sum of copies of $\one$. Its half-braiding with $\rho$ is now an invertible matrix $T$ on the multiplicity space. The same inclusion gives $T^2=T$. Hence $T$ is the identity. Since $\rho$ tensor-generates $\cC$, the half-braiding is trivial, and simplicity gives $Y=\one$.
+\end{proof}
+
+\begin{proposition}\label{prop:center}
+The formal codegrees of $Z(\cC)$ have the form \eqref{eq:code} with $s=N^2$.
+\end{proposition}
+\begin{proof}
+We have $d_Y=r+Ndy$. In a Galois splitting field choose $\sigma$ taking $d$ to $-1/d$. The number $d$ is irrational since $N^2+4$ is not a square for any positive odd $N$. Use $\widehat\sigma$ for the permutation of labels defined by $\chi_{\widehat\sigma Y}=\sigma\chi_Y$. The codegrees transform by the same permutation. Since $D/\sigma(D)=b^2$,
+\begin{equation}\label{eq:perm}
+ d_{\widehat\sigma Y}=b|\sigma(d_Y)|=|r+Nd(r-y)|.
+\end{equation}
+For $r>0$ the sign in the absolute value must be positive. A negative sign would give a negative constant coefficient in the basis $1,d$ for $d_{\widehat\sigma Y}$. Hence $0\leq y\leq r$.
+
+By Lemma~\ref{lem:support} the only object with $y=0$ is the unit. It is also the only object of dimension one. Thus the dimension character has codegree $Kb$ with multiplicity one, and $B=\widehat\sigma\one$ has dimension $b$ and codegree $Kb'$ with multiplicity one. If $r>0$ and $y=r$, equation~\eqref{eq:perm} and Lemma~\ref{lem:support} give $\widehat\sigma Y=\one$, so $Y=B$. If $r=0$, the formal codegree is $(N^2+4)/y^2$, an odd integer since it is a rational algebraic integer and $N^2+4$ is odd.
+
+It remains to consider $0<y<r$. Symmetry of $S$ and $\chi_B=\sigma\chi_{\one}$ give the algebraic integer
+\[
+ \lambda=\chi_Y(B)=\frac{b\,\sigma(d_Y)}{d_Y}
+      =\frac{r+Nd(r-y)}{r+Ndy}.
+\]
+It is positive, lies in $\Q(d)$ and has norm one. Consequently $t=\lambda+\lambda^{-1}-2$ is a nonnegative integer. Direct expansion using $d^2=1+Nd$ gives
+\begin{equation}\label{eq:t}
+ t=\frac{N^2(r-2y)^2}{r^2+N^2y(r-y)}
+   \leq\frac{(r-2)^2}{r-1}<\frac{r^2}{4}.
+\end{equation}
+For the last strict inequality one may multiply by $4(r-1)$ and use
+$r^2(r-1)-4(r-2)^2=(r-2)^3+(r-2)^2+8(r-2)+4$.
+Also $N^2\mid t r^2$ by \eqref{eq:t}. In the first case of Lemma~\ref{lem:support},
+$t r^2<r^4/4\leq N^2$. In the second, $N$ is odd, so $N^2\mid t x^2$ and $t x^2<x^4\leq N^2$. Both force $t=0$. Therefore $r=2y$ and $d_Y=(1+b)y$. Its codegree is $N^2/y^2$, again an odd integer. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hi}]
+Proposition~\ref{prop:center} and Theorem~\ref{thm:criterion} give a unitary model of $Z(\cC)$. We use the Morita argument in the proof of \cite[Corollary 8.9]{GRR}. The center is the dual of $\cC\boxtimes\cC^{\mathrm{op}}$ on the regular bimodule category, with the opposite tensor product in the second factor. Unitarizability is invariant under categorical Morita equivalence. Hence the product is unitarizable, and so is the full fusion subcategory $\cC\boxtimes\one$.
+\end{proof}
+
+\section{The rank-twelve obstruction}\label{sec:obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ld}]
+Suppose the datum $12^{39,406}_{4,1276.}$ of Liu and Ding is realized. In the notation of \cite[\S3]{LD}, set
+\[
+ \delta=\frac{9+3\sqrt{13}}{2},\qquad b=\delta+1,\qquad E=\delta+2 .
+\]
+The dimensions in the order $(A,B,C_{[10]},C_{[01]},C_{[11]},C_{[12]},D_1,\ldots,D_6)$ are
+\[
+ 1,\quad b,\quad E\ \text{(four times)},\quad
+ \delta\ \text{(six times)} .
+\]
+They are positive, so the dimension character is the Frobenius--Perron character. We have $\delta^2=9b$, $E^2=13b$ and $D=9E^2=117b$. The codegrees are exactly \eqref{eq:code} with $s=9$.
+
+In particular the argument of Theorem~\ref{thm:criterion} provides an invariant positive definite form for the pure three-strand braid group on
+\[
+ V=\Hom(C_{[10]},B^{\otimes3}).
+\]
+Averaging over the six cosets gives an invariant positive definite form for the entire three-strand braid group, since the inputs are equal. This step is enough to use the obstruction without changing the ribbon structure of the proposed realization.
+
+Indeed, the generalized indicator computation of Liu and Ding \cite[Proposition 4.1 and (16)]{LD} forces the eigenvalues of the first braid generator on $V$ to be $\exp(2\pi i j/78)$ for the multiset
+\[
+ j\in(0,26,26,26,52,52,3,51,27,9,75,69).
+\]
+The full twist acts by $\theta_{C_{[10]}}=\exp(2\pi i\,52/78)$ since $\theta_B=1$. Theorem 5.3 of \cite{LD} excludes precisely this spectrum and central character for a unitary representation. This contradiction completes the proof.
+\end{proof}
+
+The new step is proving that an invariant positive definite form exists. Our program \texttt{check\_horn.py} reproduces the finite calculation of Liu and Ding from the spectrum and twist. In each of the six branches, $217$ tuples pass the determinant test, $17$ pass the rank-one inequalities and none pass the rank-two inequalities.
+
+\needspace{10\baselineskip}
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to draw inspiration from a question Yilong Wang had posed to me. Is every pseudo-unitary fusion category unitarizable? I then suggested looking at the work of Jiuhe Liu, a student ahead of me at Qiuzhen College. I had been looking for a very long manuscript. The sentence that mattered was on page eight of a nine-page paper.
+
+Liu and Xuzhihan Ding had ruled out unitary realizations and left the nonunitary case open \cite[\S\S6--7]{LD}. What struck me was the reversal. Wang started with a category and asked whether it could be made unitary. For Liu and Ding, a positive answer in just one case would rule out the category itself. The argument for order three worked at every odd order.
+
+I thank Wang for the question, Liu and Ding for their obstruction, and Zhenyu Sun for the dyadic method. I chose the starting problem and directed the literature search. Astra developed and checked the proofs, wrote the verification program and drafted the paper.
+
+\needspace{12\baselineskip}
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{6bp}
+\setlength{\parsep}{0pt}
+\bibitem{EGNO}
+P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
+\href{https://math.mit.edu/~etingof/egnobookfinal.pdf}{\emph{Tensor Categories}},
+Mathematical Surveys and Monographs \textbf{205}, American Mathematical Society, 2015.
+\bibitem{ENO}
+P. Etingof, D. Nikshych and V. Ostrik,
+\href{https://arxiv.org/abs/math/0203060}{On fusion categories},
+Ann. of Math. (2) \textbf{162} (2005), 581--642.
+\bibitem{GRR}
+C. Galindo, E. C. Rowell and Y. Ruan,
+A proof of the localization conjecture for braided fusion categories,
+\arxiv{2611.27972v2}, 2026.
+\bibitem{GSY}
+T. Gannon, A. Schopieray and H. Yadav,
+On Haagerup--Izumi fusion categories, \arxiv{2609.25185v1}, 2026.
+\bibitem{GodH}
+P. Godfard, Hodge structures on conformal blocks,
+\arxiv{2406.07459v2}, 2025.
+\bibitem{GodS}
+P. Godfard, Semisimplicity of conformal blocks,
+\arxiv{2507.06318v2}, 2026.
+\bibitem{Huang}
+T.-C. Huang, Cyclic Haagerup--Izumi fusion categories at every odd order,
+\arxiv{2609.15986}, 2026.
+\bibitem{LD}
+J. Liu and X. Ding,
+A multiplicative Horn obstruction to the unitary categorification of a rank-twelve modular datum,
+\arxiv{2610.15792v1}, 2026.
+\bibitem{Mat}
+C. Mattioni, Unitarity of the positive-dimensional cyclic Haagerup--Izumi family through order 99, computational certificates for
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5180}{Physics Commons PC-7762},
+\href{https://github.com/ing-mattioni/physics-commons-pc7762/tree/9ed3053523f7ba454951d75e95910e4a0ec79afb}{revision 9ed3053}, 24 December 2026.
+\bibitem{Sun}
+Z. Sun, Dyadic rotations and finite braid images in weakly integral braided fusion categories,
+\href{https://hexagonmath.org/2612.01718v1}{Hexagon 2612.01718v1}, 2026.
+\end{thebibliography}
+\end{document}

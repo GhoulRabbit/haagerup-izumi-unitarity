@@ -1,0 +1,8 @@
+rank one 144, rank two 10296 inequalities
+branch 0: determinant 217, after rank one 17, after rank two 0
+branch 1: determinant 217, after rank one 17, after rank two 0
+branch 2: determinant 217, after rank one 17, after rank two 0
+branch 3: determinant 217, after rank one 17, after rank two 0
+branch 4: determinant 217, after rank one 17, after rank two 0
+branch 5: determinant 217, after rank one 17, after rank two 0
+No admissible tuple remains.
