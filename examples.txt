@@ -1,0 +1,24 @@
+Version 2: finite arithmetic and modular-data checks
+Smith forms and paired spectra: 205 matrices, 124 sizes, 771 data sets.
+  Range: odd 3 <= s <= 225 and s=t^2 for odd 3 <= t <= 39.
+  Cyclic construction, pointed order -> number of distinct paired spectra:
+    t=9: {1: 2, 3: 4, 9: 4}, total 10
+    t=11: {1: 2, 11: 4}, total 6
+    t=15: {1: 1, 3: 2, 5: 2, 15: 4}, total 9
+    t=27: {1: 1, 3: 2, 9: 2, 27: 2}, total 7
+    t=29: {1: 3, 29: 6}, total 9
+    t=39: {1: 3, 3: 6, 13: 6, 39: 12}, total 27
+Cyclic quotients: 168 isotropic markings for odd 3 <= s <= 225.
+  G=C9, |H|=3: only pointed order 3. All cyclic restrictions match.
+  Partial markings at N=15: (G,H)=(C15 x Cu, Cu x Cu), u=5 and 3.
+  E=C9 x C9, L=3E: C3 x C3 quotient, conductor e(-1/3) on the first axis.
+  t=27, initial order 3: 3 Lagrangians, (k,j,class order)=[(9, 3, 9), (27, 1, 3)].
+  t=27, initial order 9: 2 Lagrangians, (k,j,class order)=[(27, 1, 9)].
+Determinant -1 square construction: 54 matrices, odd 3 <= t <= 99.
+Fibonacci-Lucas powers: 42 permutation orders, 2 <= i <= 64, 3 does not divide i.
+t=39: mu=5^2*61, ell=579502. Both local signs -1, Jacobi sign -1.
+  Admissible prime sets: empty and {5}. G(1)^2=1525 and G(ell)=-G(1).
+n=3: exact 18 by 18 checks S^2=(ST)^3=charge conjugation after normalization.
+  Half-pairing row product -1/7. Corrected row product 0.
+Rank twelve: direct third-indicator numerator / global dimension = 4.
+PASS. These finite tests do not certify categorical existence or the general proofs.

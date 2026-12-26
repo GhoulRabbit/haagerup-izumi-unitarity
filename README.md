@@ -1,38 +1,31 @@
-# Unitarizability of pseudo-unitary Haagerup-Izumi categories of odd order
+# Unitarizability at odd norm and modular data of near-group centers
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0 · 25 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0, 26 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Exact check](check_horn.py) · [Version 1.0](https://github.com/GhoulRabbit/haagerup-izumi-unitarity/tree/v1.0) · [Paper page](https://ghoulrabbit.github.io/haagerup-izumi-unitarity/)
+[Paper](paper.pdf) · [Standalone source](paper.tex) · [First edition](https://github.com/GhoulRabbit/haagerup-izumi-unitarity/tree/v1.0)
 
-## Odd-order Haagerup–Izumi categories
+## Odd norm and braid group images
 
-Are the positive Galois conjugates of the cyclic Haagerup-Izumi family unitary for every odd order? **Yes, up to tensor equivalence.** Theorem 1.1 applies to every pseudo-unitary realization of the fusion rules over any finite abelian group of odd order. It imposes no extra conditions on the associator. This answers [Gannon, Schopieray and Yadav, Remark 3.8](https://arxiv.org/pdf/2609.25185v1#page=11) and the unitarity question for [Huang’s construction](https://arxiv.org/abs/2609.15986) in [Physics Commons PC-7762](https://openrsi.foundation/openrsi-physics/#commons/p/PC-7762).
+Every pseudo-unitary fusion category of odd Frobenius–Perron dimension norm is unitarizable. We prove Grossman and Izumi’s Conjecture 3.7 for positive near-group categories of odd order. This answers [Question 8.13 of Galindo, Rowell and Ruan](https://arxiv.org/pdf/2611.27972v2#page=40) under the odd norm hypothesis. We sew cyclic covers to compare signed rotation traces and take joint moments by rotating several strings simultaneously. If the Frobenius–Perron dimension is twice an algebraic integer of odd norm, the result also holds for exponent divisible by four.
 
-## The rank-twelve modular datum
+## Near-group categories and subfactors
 
-Can the rank-twelve modular datum of Liu and Ding have a nonunitary realization? **No.** [Liu and Ding, Section 6](https://arxiv.org/pdf/2610.15792v1#page=8) left this possibility open after excluding unitary realizations by a multiplicative Horn obstruction. Theorem 1.2 rules out every modular realization of their specified datum. Its fusion ring also occurs with other twists.
+We determine the modular factor of the center for positive near-group categories of odd order. For odd cyclic Haagerup–Izumi categories we realize every pointed associator, count the resulting center data and determine which twists in Evans and Gannon’s Question 5 occur as subfactor doubles. The example at t = 39 distinguishes multiplicities of primes from distinct prime factors. We also classify modular categories with two Galois orbits of coprime sizes and the fusion categories with the type D multiplication matrix.
 
-## The formal codegree criterion
+## Relation to version 1
 
-Theorem 1.3 treats positive spherical modular fusion categories with two exceptional formal codegrees Kb and K/b, where s is a positive odd integer, K = s(s + 4), and b = (s + 2 + √K)/2. All other codegrees must be odd integers at most s + 4. An arithmetic rigidity argument and a coefficientwise congruence extend [Sun’s dyadic rotations](https://hexagonmath.org/2612.01718v1) to these irrational dimensions. A [compactness criterion of Galindo, Rowell and Ruan](https://arxiv.org/pdf/2611.27972v2#page=39) gives unitarizability.
+The first version appeared on 25 December 2026 under the title *Unitarizability of pseudo-unitary Haagerup-Izumi categories of odd order*. The Haagerup–Izumi special case can be deduced from prior results. The exclusion of the rank-twelve datum discussed by Liu and Ding already follows from [Grossman and Izumi, Remark 3.10](https://arxiv.org/pdf/1906.07397v2#page=17). Section 1 corrects the attribution and describes the new results. The original tag is preserved.
 
-## 奇数阶融合范畴与秩十二模数据
+## Verification
 
-奇数阶循环群上的 Haagerup–Izumi 范畴，正维数的伽罗瓦共轭是否都可酉化？定理 1.1 给出肯定答案，并涵盖任意奇数阶有限阿贝尔群上的伪酉实现。刘九和与丁徐祉晗研究的秩十二模数据是否有非酉实现？定理 1.2 证明这组指定扭转的模数据没有任何模范畴实现。
+Run XeLaTeX three times on paper.tex with Times New Roman and TeX Gyre Termes Math. Run [verify_examples.py](verify_examples.py) for the finite arithmetic and modular-data checks recorded in [examples.txt](examples.txt). The independent finite verification of the Horn step in [check_horn.py](check_horn.py) with [checks.txt](checks.txt) is retained from version 1. Both scripts use the Python standard library. These checks cover examples. The categorical proofs are given in the paper and have not been formalized.
 
-## Exact finite check
+## Problem and version links
 
-The proof is in the paper. Run `python check_horn.py` with Python 3.10 or later and compare with [the recorded output](checks.txt). The program starts with the spectrum and full twist in Liu and Ding, equation (16). It generates 144 rank-one and 10,296 rank-two inequalities, testing all 1,302 determinant-compatible tuples in six branches with integer arithmetic. Its scope is the cited finite Horn calculation.
+[Galindo, Rowell and Ruan, Question 8.13](https://arxiv.org/pdf/2611.27972v2#page=40) · [Paper page](https://ghoulrabbit.github.io/haagerup-izumi-unitarity/) · [Version 2.0](https://github.com/GhoulRabbit/haagerup-izumi-unitarity/tree/v2.0) · [Citation](CITATION.cff)
 
-## Citation
+Are braid group images relatively compact for every pseudo-unitary braided fusion category? The answer is yes at odd norm. For cyclic Haagerup–Izumi categories of odd order t ≥ 3 every pointed associator occurs. If σ₀ counts divisors, the number of distinct center data is at least σ₀(t²)σ₀(t²+4)/2, with equality when t²+4 is square-free. We also classify the tensor realizations of the type D multiplication matrix.
 
-```bibtex
-@misc{Nie2026HaagerupIzumi,
-  author = {Zirun Nie},
-  title = {Unitarizability of pseudo-unitary {Haagerup--Izumi}
-           categories of odd order},
-  year = {2026},
-  note = {Preprint, version 1.0, 25 December 2026},
-  url = {https://github.com/GhoulRabbit/haagerup-izumi-unitarity/tree/v1.0}
-}
-```
+伪酉融合范畴何时可酉化？全局维数的范数为奇数时可酉化。证明正奇阶近群范畴的 Grossman–Izumi 猜想 3.7，构造全部奇循环结合子，并给出 Evans–Gannon 问题 5 的判据。
+
+Zirun Nie. Unitarizability at odd norm and modular data of near-group centers. Preprint, version 2.0, 26 December 2026. https://github.com/GhoulRabbit/haagerup-izumi-unitarity/tree/v2.0
